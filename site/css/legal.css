@@ -1,0 +1,235 @@
+/* =========================
+   Юридические страницы
+   ========================= */
+
+.legal-document {
+  padding: 32px 0 100px;
+
+  background-color: var(--color-bg);
+}
+
+/* Заголовок документа */
+
+.legal-document__header {
+  max-width: 860px;
+  margin-bottom: 32px;
+}
+
+.legal-document__label {
+  margin-bottom: 16px;
+
+  color: var(--color-accent-light);
+
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.legal-document__title {
+  margin-bottom: 16px;
+
+  font-size: clamp(30px, 4vw, 48px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -1px;
+
+  overflow-wrap: anywhere;
+}
+
+.legal-document__subtitle {
+  color: var(--color-text-muted);
+
+  font-size: 16px;
+}
+
+/* Предупреждение до утверждения документа */
+
+.legal-document__notice {
+  padding: 20px 24px;
+  margin-bottom: 40px;
+
+  background-color: var(--color-card);
+
+  border: 1px solid var(--color-border);
+  border-left: 3px solid var(--color-accent);
+  border-radius: var(--radius-md);
+}
+
+.legal-document__notice p {
+  margin-top: 8px;
+
+  color: var(--color-text-muted);
+
+  line-height: 1.7;
+}
+
+/* Основная сетка документа */
+
+.legal-document__layout {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 0.8fr)
+    minmax(0, 2fr);
+
+  gap: 48px;
+  align-items: start;
+}
+
+/* Закреплённое содержание */
+
+.legal-document__contents {
+  position: sticky;
+  top: 110px;
+
+  padding: 24px;
+
+  background-color: var(--color-card);
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.legal-document__contents h2 {
+  margin-bottom: 16px;
+
+  font-size: 20px;
+}
+
+.legal-document__contents ol {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.legal-document__contents a {
+  display: block;
+
+  color: var(--color-text-muted);
+
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.legal-document__contents a:hover,
+.legal-document__link:hover {
+  color: var(--color-accent-light);
+}
+
+/* Основной текст документа */
+
+.legal-document__body {
+  min-width: 0;
+
+  overflow-wrap: anywhere;
+}
+
+/* Разделы документа */
+
+.legal-document__section {
+  padding-bottom: 28px;
+  margin-bottom: 28px;
+
+  border-bottom: 1px solid var(--color-border);
+}
+
+.legal-document__section h2 {
+  margin-bottom: 18px;
+
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.legal-document__section p {
+  color: var(--color-text-muted);
+
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.legal-document__section p + p {
+  margin-top: 14px;
+}
+
+/* Ссылки на связанные документы */
+
+.legal-document__related {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.legal-document__link {
+  color: var(--color-text);
+
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ==================================
+   Адаптив: планшеты
+   До 991px
+   ================================== */
+
+@media (max-width: 991px) {
+  .legal-document {
+    padding: 24px 0 64px;
+  }
+
+  .legal-document__layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .legal-document__contents {
+    position: static;
+  }
+
+  .legal-document__contents ol {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ==================================
+   Адаптив: смартфоны
+   До 479px
+   ================================== */
+
+@media (max-width: 479px) {
+  .legal-document {
+    padding: 20px 0 40px;
+  }
+
+  .legal-document__title {
+    font-size: 28px;
+    letter-spacing: -0.5px;
+  }
+
+  .legal-document__notice,
+  .legal-document__contents {
+    padding: 16px;
+  }
+
+  .legal-document__notice {
+    margin-bottom: 24px;
+  }
+
+  .legal-document__contents ol {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .legal-document__section h2 {
+    font-size: 20px;
+  }
+
+  .legal-document__section p,
+  .legal-document__notice p {
+    font-size: 14px;
+  }
+}

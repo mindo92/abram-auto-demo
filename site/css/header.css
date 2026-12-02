@@ -1,0 +1,407 @@
+/* Шапка сайта */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+  background-color: rgba(21, 27, 24, 0.95);
+  backdrop-filter: blur(16px);
+
+  border-bottom: 1px solid var(--color-border);
+  transition: transform 0.3s ease;
+}
+
+/* Скрытие шапки при прокрутке вниз */
+.header--hidden {
+  transform: translateY(-100%);
+}
+
+/* Учитываем системное отключение анимаций */
+@media (prefers-reduced-motion: reduce) {
+  .header {
+    transition: none;
+  }
+}
+
+.header__container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+
+  min-height: 84px;
+}
+
+/* Текстовый логотип */
+.header__logo {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  white-space: nowrap;
+}
+
+.header__logo span {
+  color: var(--color-accent);
+}
+
+/* Навигация */
+.header__list {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.header__link {
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+
+  transition: color var(--transition);
+}
+
+.header__link:hover {
+  color: var(--color-accent);
+}
+
+/* Правая часть шапки */
+.header__actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.header__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 12px 22px;
+  border-radius: var(--radius-sm);
+
+  background-color: var(--color-accent);
+  color: var(--color-bg);
+
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+
+  transition:
+    background-color var(--transition),
+    transform var(--transition);
+}
+
+.header__button:hover {
+  background-color: var(--color-accent-hover);
+  transform: translateY(-2px);
+}
+
+.header__button:active {
+  transform: translateY(0);
+}
+
+/* Телефон в шапке сайта */
+.header__phone {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  white-space: nowrap;
+}
+
+.header__phone-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+
+  transition: transform var(--transition);
+}
+
+.header__phone-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.header__phone-number {
+  font-size: 15px;
+  font-weight: 800;
+
+  transition: color var(--transition);
+}
+
+.header__phone-label {
+  color: var(--color-text-muted);
+
+  font-size: 11px;
+  font-weight: 500;
+}
+
+/* Анимация телефона при наведении */
+.header__phone:hover .header__phone-number {
+  color: var(--color-accent);
+}
+
+.header__phone:hover .header__phone-icon {
+  transform: rotate(-10deg);
+}
+
+/* ==================================
+   Адаптив шапки: до 1200px
+   ================================== */
+
+@media (max-width: 1200px) {
+  /* Скрываем текст номера телефона */
+  .header__phone-info {
+    display: none;
+  }
+
+  /* Компактная кнопка звонка */
+  .header__phone {
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+
+    background-color: var(--color-card);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+
+    transition:
+      background-color var(--transition),
+      border-color var(--transition);
+  }
+
+  .header__phone:hover {
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+  }
+
+  .header__phone:hover .header__phone-icon {
+    filter: brightness(0);
+    transform: none;
+  }
+}
+
+/* =========================
+   Кнопка мобильного меню
+   ========================= */
+
+.header__burger {
+  display: none;
+  align-items: center;
+  justify-content: center;
+
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+
+  background-color: var(--color-card);
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+
+  transition:
+    background-color var(--transition),
+    border-color var(--transition);
+}
+
+.header__burger-icon {
+  width: 24px;
+  height: 24px;
+}
+
+.header__burger:hover {
+  border-color: var(--color-accent);
+}
+
+/* ==================================
+   Адаптив шапки: до 991px
+   ================================== */
+
+@media (max-width: 991px) {
+  .header__container {
+    min-height: 72px;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .header__actions {
+    margin-left: auto;
+    gap: 12px;
+  }
+
+  /* Навигация при отключённом JavaScript */
+  .header__nav {
+    width: 100%;
+    order: 3;
+  }
+
+  /* Показываем бургер после инициализации JS */
+  .js .header__burger {
+    display: flex;
+  }
+
+  /* Выпадающее меню */
+  .js .header__nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+
+    width: 100%;
+    max-height: calc(100dvh - 72px);
+    overflow-y: auto;
+
+    padding: 16px var(--container-padding) 24px;
+
+    background-color: var(--color-bg);
+    border-bottom: 1px solid var(--color-border);
+
+    box-shadow: 0 20px 30px rgba(0, 0, 0, 0.2);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform: translateY(-12px);
+
+    transition:
+      opacity var(--transition),
+      visibility var(--transition),
+      transform var(--transition);
+  }
+
+  /* Вертикальный список навигации */
+  .header__list {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .header__item {
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .header__item:last-child {
+    border-bottom: none;
+  }
+
+  .header__link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 18px 0;
+
+    font-size: 17px;
+    font-weight: 600;
+  }
+
+  /* Стрелки у пунктов меню */
+  .header__link::after {
+    content: "";
+
+    width: 18px;
+    height: 18px;
+
+    background: url("../img/icons/arrow-up-right.svg") center / contain
+      no-repeat;
+  }
+
+  /* Открытое меню */
+  .header--menu-open .header__nav {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+    transform: translateY(0);
+  }
+
+  /* Активное состояние бургера */
+  .header--menu-open .header__burger {
+    border-color: var(--color-accent);
+  }
+
+  /* Шапка не скрывается при открытом меню */
+  .header--menu-open {
+    transform: translateY(0);
+  }
+}
+
+/* Учитываем настройки уменьшения анимаций */
+@media (prefers-reduced-motion: reduce) {
+  .header__nav,
+  .header__burger {
+    transition: none;
+  }
+}
+
+/* Скрываем дополнительную кнопку на больших экранах */
+.header__item--mobile {
+  display: none;
+}
+
+/* ==================================
+   Адаптив шапки: смартфоны
+   До 479px
+   ================================== */
+
+@media (max-width: 479px) {
+  .header__container {
+    min-height: 64px;
+    gap: 12px;
+  }
+
+  .js .header__container {
+    flex-wrap: nowrap;
+  }
+
+  .header__logo {
+    font-size: 24px;
+    white-space: nowrap;
+  }
+
+  .header__actions {
+    gap: 8px;
+  }
+
+  /* Скрываем кнопку заявки в шапке */
+  .js .header__actions .header__button {
+    display: none;
+  }
+
+  /* Размеры управляющих кнопок */
+  .header__phone,
+  .header__burger {
+    width: 42px;
+    height: 42px;
+  }
+
+  /* Раскрывающееся меню */
+  .header--menu-ready .header__nav {
+    max-height: calc(100dvh - 64px);
+    padding-top: 8px;
+    padding-bottom: 20px;
+  }
+
+  .header__link {
+    padding: 14px 0;
+
+    font-size: 16px;
+  }
+
+  /* Кнопка заявки внутри меню */
+  .header__item--mobile {
+    display: block;
+
+    padding-top: 20px;
+    border-bottom: none;
+  }
+
+  .header__item--mobile .header__button {
+    width: 100%;
+    min-height: 48px;
+  }
+}

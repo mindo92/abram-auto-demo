@@ -1,0 +1,1701 @@
+/* Общие компоненты: этапы работы, карусель, FAQ и форма заявки.
+   Используются на главной странице и страницах услуг. */
+
+/* =========================
+   Реальные сделки
+   ========================= */
+
+.cases {
+  padding: 100px 0;
+
+  background-color: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.cases__heading {
+  margin-bottom: 40px;
+}
+
+.cases__label {
+  margin-bottom: 16px;
+
+  color: var(--color-accent-light);
+
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.cases__title {
+  max-width: 800px;
+  margin-bottom: 16px;
+
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -1.5px;
+}
+
+.cases__title span {
+  display: block;
+  color: var(--color-accent);
+}
+
+.cases__description {
+  color: var(--color-text-muted);
+
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+/* =========================
+   Карусель автомобилей
+   ========================= */
+
+.cases__grid {
+  --cases-gap: 20px;
+
+  display: flex;
+  align-items: stretch;
+  gap: var(--cases-gap);
+
+  min-width: 0;
+  padding-top: 6px;
+  padding-bottom: 12px;
+
+  overflow-x: auto;
+
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
+}
+
+/* Четыре карточки на десктопе */
+.cases__grid > .case-card {
+  flex: 0 0 calc((100% - 3 * var(--cases-gap)) / 4);
+
+  min-width: 0;
+
+  scroll-snap-align: start;
+}
+
+/* =========================
+   Управление каруселью
+   ========================= */
+
+.cases__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.cases__controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  flex-shrink: 0;
+}
+
+/* Скрываем стрелки, если прокрутка не требуется */
+.cases__controls[hidden] {
+  display: none;
+}
+
+/* Кнопки переключения */
+.cases__arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 44px;
+  height: 44px;
+
+  background-color: var(--color-card);
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+
+  transition:
+    background-color var(--transition),
+    border-color var(--transition),
+    opacity var(--transition);
+}
+
+.cases__arrow img {
+  width: 20px;
+  height: 20px;
+
+  transition: filter var(--transition);
+}
+
+/* Поворачиваем существующие SVG-иконки */
+.cases__arrow--prev img {
+  transform: rotate(-90deg);
+}
+
+.cases__arrow--next img {
+  transform: rotate(90deg);
+}
+
+/* Активные состояния */
+.cases__arrow:not(:disabled):hover {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.cases__arrow:not(:disabled):hover img {
+  filter: brightness(0);
+}
+
+/* Неактивная стрелка */
+.cases__arrow:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+/* Учитываем настройки уменьшения анимаций */
+@media (prefers-reduced-motion: reduce) {
+.cases__grid {
+    scroll-behavior: auto;
+  }
+
+  .cases__arrow,
+  .cases__arrow img {
+    transition: none;
+  }
+}
+
+/* Карточка автомобиля */
+.case-card {
+  overflow: hidden;
+
+  background-color: var(--color-card);
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+
+  transition:
+    transform var(--transition),
+    border-color var(--transition);
+}
+
+.case-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-accent);
+}
+
+/* Фотография автомобиля */
+.case-card__media {
+  position: relative;
+
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+
+  background-color: var(--color-bg-dark);
+}
+
+.case-card__image {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+
+  transition: transform 0.5s ease;
+}
+
+.case-card:hover .case-card__image {
+  transform: scale(1.05);
+}
+
+/* Информация об автомобиле */
+.case-card__content {
+  padding: 20px;
+}
+
+.case-card__title {
+  margin-bottom: 8px;
+
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.case-card__details {
+  color: var(--color-text-muted);
+  font-size: 14px;
+}
+
+/* =========================
+   Этапы работы
+   ========================= */
+
+.process {
+  padding: 100px 0;
+
+  background-color: var(--color-bg-alt);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.process__heading {
+  margin-bottom: 48px;
+}
+
+.process__label {
+  margin-bottom: 16px;
+
+  color: var(--color-accent-light);
+
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.process__title {
+  margin-bottom: 16px;
+
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -1.5px;
+}
+
+.process__description {
+  color: var(--color-text-muted);
+
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+/* Сетка этапов */
+.process__list {
+  position: relative;
+
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px;
+}
+
+/* Соединительная линия между этапами */
+.process__list::before {
+  content: "";
+
+  position: absolute;
+  top: 32px;
+  left: 32px;
+  right: calc(25% - 56px);
+
+  border-top: 1px dashed var(--color-border);
+}
+
+/* Отдельный этап */
+.process-step {
+  position: relative;
+}
+
+.process-step__number {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 64px;
+  height: 64px;
+  margin-bottom: 24px;
+
+  background-color: var(--color-card);
+
+  border: 1px solid rgba(34, 197, 94, 0.4);
+  border-radius: var(--radius-md);
+
+  color: var(--color-accent);
+
+  font-size: 26px;
+  font-weight: 800;
+
+  transition:
+    background-color var(--transition),
+    border-color var(--transition),
+    color var(--transition),
+    transform var(--transition);
+}
+
+.process-step:hover .process-step__number {
+  transform: translateY(-4px);
+
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+
+  color: var(--color-bg);
+}
+
+.process-step__title {
+  margin-bottom: 12px;
+
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.process-step__description {
+  max-width: 260px;
+
+  color: var(--color-text-muted);
+
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* =========================
+   Часто задаваемые вопросы
+   ========================= */
+
+.faq {
+  padding: 100px 0;
+
+  background-color: var(--color-bg-alt);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.faq__container {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 0.8fr)
+    minmax(0, 1.4fr);
+
+  align-items: start;
+  gap: 80px;
+}
+
+/* Левая часть секции */
+.faq__label {
+  margin-bottom: 16px;
+
+  color: var(--color-accent-light);
+
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.faq__title {
+  margin-bottom: 24px;
+
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -1.5px;
+}
+
+.faq__title span {
+  display: block;
+
+  color: var(--color-accent);
+}
+
+.faq__description {
+  max-width: 360px;
+  margin-bottom: 32px;
+
+  color: var(--color-text-muted);
+
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+/* Кнопка обратной связи */
+.faq__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+
+  min-height: 54px;
+  padding: 14px 26px;
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+
+  color: var(--color-text);
+
+  font-size: 15px;
+  font-weight: 700;
+
+  transition:
+    background-color var(--transition),
+    border-color var(--transition);
+}
+
+.faq__button:hover {
+  background-color: var(--color-card);
+  border-color: var(--color-accent);
+}
+
+.faq__button span {
+  color: var(--color-accent);
+  font-size: 21px;
+}
+
+/* Список вопросов */
+.faq__list {
+  border-top: 1px solid var(--color-border);
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.faq-item__question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+
+  padding: 24px 0;
+
+  list-style: none;
+  cursor: pointer;
+
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.5;
+
+  transition: color var(--transition);
+}
+
+/* Убираем стандартную стрелку браузера */
+.faq-item__question::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item__question:hover {
+  color: var(--color-accent-light);
+}
+
+/* Иконка раскрытия вопроса */
+.faq-item__icon {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+
+  transition:
+    background-color var(--transition),
+    border-color var(--transition);
+}
+
+.faq-item__icon::before,
+.faq-item__icon::after {
+  content: "";
+
+  position: absolute;
+
+  width: 14px;
+  height: 2px;
+
+  background-color: var(--color-accent);
+
+  transition:
+    transform var(--transition),
+    opacity var(--transition),
+    background-color var(--transition);
+}
+
+.faq-item__icon::after {
+  transform: rotate(90deg);
+}
+
+/* Состояние открытого вопроса */
+.faq-item[open] .faq-item__icon {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.faq-item[open] .faq-item__icon::before,
+.faq-item[open] .faq-item__icon::after {
+  background-color: var(--color-bg);
+}
+
+.faq-item[open] .faq-item__icon::after {
+  transform: rotate(0deg);
+  opacity: 0;
+}
+
+/* Текст ответа */
+.faq-item__answer {
+  padding-right: 60px;
+  padding-bottom: 24px;
+
+  color: var(--color-text-muted);
+
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+/* =========================
+   Секция обратной связи
+   ========================= */
+
+.request {
+  padding: 100px 0;
+
+  background-color: var(--color-bg-dark);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.request__container {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 0.9fr)
+    minmax(0, 1.1fr);
+
+  align-items: start;
+  gap: 80px;
+}
+
+/* Текстовая часть секции */
+.request__content {
+  padding-top: 40px;
+}
+
+.request__label {
+  margin-bottom: 16px;
+
+  color: var(--color-accent-light);
+
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.request__title {
+  margin-bottom: 28px;
+
+  font-size: 48px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -1.5px;
+}
+
+.request__title span {
+  display: block;
+
+  color: var(--color-accent);
+}
+
+.request__description {
+  max-width: 460px;
+  margin-bottom: 20px;
+
+  color: var(--color-text-muted);
+
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+/* Преимущества рядом с формой */
+.request__advantages {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  margin-top: 32px;
+  padding-top: 32px;
+
+  border-top: 1px solid var(--color-border);
+}
+
+.request__advantage {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.request__advantage::before {
+  content: "";
+
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+
+  background-color: var(--color-accent);
+  border-radius: 50%;
+}
+
+/* =========================
+   Форма заявки
+   ========================= */
+
+.request-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  padding: 36px;
+
+  background-color: var(--color-card);
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+
+  color-scheme: dark;
+}
+
+.request-form__title {
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.request-form__description {
+  margin-top: -8px;
+  margin-bottom: 8px;
+
+  color: var(--color-text-muted);
+
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Поля формы */
+.request-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  min-width: 0;
+}
+
+.request-form__field label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.request-form__input {
+  width: 100%;
+  min-height: 52px;
+  padding: 14px 16px;
+
+  background-color: var(--color-bg);
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+
+  color: var(--color-text);
+  font-size: 14px;
+
+  outline: none;
+
+  transition:
+    border-color var(--transition),
+    box-shadow var(--transition);
+}
+
+.request-form__input::placeholder {
+  color: var(--color-text-muted);
+  opacity: 0.65;
+}
+
+.request-form__input:hover {
+  border-color: #526259;
+}
+
+.request-form__input:focus {
+  border-color: var(--color-accent);
+
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.08);
+}
+
+.request-form__textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.request-form__row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* Скрытие полей, не относящихся к выбранной услуге */
+.request-form [hidden] {
+  display: none;
+}
+
+/* Согласие на обработку данных */
+.request-form__consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+
+  color: var(--color-text-muted);
+
+  font-size: 13px;
+  line-height: 1.6;
+
+  cursor: pointer;
+}
+
+.request-form__consent input {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  flex-shrink: 0;
+
+  accent-color: var(--color-accent);
+  cursor: pointer;
+}
+
+/* Кнопка отправки заявки */
+.request-form__submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+
+  width: 100%;
+  min-height: 56px;
+  padding: 16px 24px;
+
+  background-color: var(--color-accent);
+
+  border: none;
+  border-radius: var(--radius-sm);
+
+  color: var(--color-bg);
+
+  font-size: 15px;
+  font-weight: 800;
+
+  transition:
+    background-color var(--transition),
+    transform var(--transition);
+}
+
+.request-form__submit:not(:disabled):hover {
+  background-color: var(--color-accent-hover);
+  transform: translateY(-2px);
+}
+
+.request-form__submit:active {
+  transform: translateY(0);
+}
+
+.request-form__submit span {
+  font-size: 22px;
+}
+
+.request-form__submit:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Сообщения о состоянии формы */
+.request-form__status {
+  color: var(--color-accent-light);
+
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.request-form__status:empty {
+  display: none;
+}
+
+/* ==================================
+   Адаптив: небольшие ноутбуки
+   До 1199px
+   ================================== */
+
+@media (max-width: 1199px) {
+/* Карусель автомобилей */
+  .cases__grid {
+    --cases-gap: 16px;
+  }
+
+  .cases__grid > .case-card {
+    flex-basis: calc((100% - 3 * var(--cases-gap)) / 3.2);
+  }
+}
+
+/* ==================================
+   Адаптив: планшеты
+   До 991px
+   ================================== */
+
+@media (max-width: 991px) {
+/*адаптив карусели */
+  .cases {
+    padding: 64px 0;
+  }
+
+  .cases__heading {
+    margin-bottom: 28px;
+  }
+
+  .cases__label {
+    margin-bottom: 12px;
+  }
+
+  .cases__title {
+    margin-bottom: 16px;
+
+    font-size: 36px;
+    letter-spacing: -1px;
+  }
+
+  .cases__description {
+    font-size: 16px;
+  }
+
+  .cases__grid {
+    --cases-gap: 16px;
+  }
+
+  /* Две карточки и часть следующей */
+  .cases__grid > .case-card {
+    flex-basis: calc((100% - 2 * var(--cases-gap)) / 2.5);
+  }
+
+  .case-card__media {
+    aspect-ratio: 16 / 10;
+  }
+
+  .case-card__content {
+    padding: 16px;
+  }
+
+  .case-card__title {
+    font-size: 20px;
+  }
+
+  .case-card__details {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  /* =========================
+   Адаптация этапов работы
+   ========================= */
+
+  .process {
+    padding: 64px 0;
+  }
+
+  .process__heading {
+    margin-bottom: 32px;
+  }
+
+  .process__label {
+    margin-bottom: 12px;
+  }
+
+  .process__title {
+    margin-bottom: 16px;
+
+    font-size: 36px;
+    letter-spacing: -1px;
+  }
+
+  .process__description {
+    font-size: 16px;
+  }
+
+  /* Перестраиваем этапы в две колонки */
+  .process__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 24px;
+  }
+
+  /* Убираем общую соединительную линию */
+  .process__list::before {
+    display: none;
+  }
+
+  /* Соединяем этапы внутри каждого ряда */
+  .process-step:nth-child(odd)::before {
+    content: "";
+
+    position: absolute;
+    top: 26px;
+    left: 26px;
+
+    width: calc(100% + 24px);
+
+    border-top: 1px dashed var(--color-border);
+  }
+
+  /* Номера этапов */
+  .process-step__number {
+    width: 52px;
+    height: 52px;
+
+    margin-bottom: 16px;
+
+    font-size: 22px;
+  }
+
+  /* Заголовки этапов */
+  .process-step__title {
+    margin-bottom: 8px;
+
+    font-size: 20px;
+  }
+
+  /* Описание этапов */
+  .process-step__description {
+    max-width: 300px;
+
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  /* =========================
+   Адаптация секции FAQ
+   ========================= */
+
+  .faq {
+    padding: 64px 0;
+  }
+
+  /* Переносим заголовок над списком вопросов */
+  .faq__container {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  /* Заголовок и кнопка обратной связи */
+  .faq__heading {
+    display: grid;
+
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+
+    gap: 12px 24px;
+  }
+
+  .faq__label {
+    grid-column: 1 / -1;
+
+    margin-bottom: 0;
+  }
+
+  .faq__title {
+    grid-column: 1 / -1;
+
+    margin-bottom: 4px;
+
+    font-size: 36px;
+    letter-spacing: -1px;
+  }
+
+  .faq__title span {
+    display: inline;
+  }
+
+  .faq__description {
+    max-width: 460px;
+    margin-bottom: 0;
+
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .faq__button {
+    min-height: 48px;
+    padding: 12px 20px;
+    gap: 16px;
+
+    font-size: 14px;
+    white-space: nowrap;
+  }
+
+  /* Раскрывающиеся вопросы */
+  .faq-item__question {
+    gap: 16px;
+    padding: 16px 0;
+
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  /* Иконки раскрытия */
+  .faq-item__icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .faq-item__icon::before,
+  .faq-item__icon::after {
+    width: 12px;
+  }
+
+  /* Текст ответа */
+  .faq-item__answer {
+    padding-right: 48px;
+    padding-bottom: 18px;
+
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  /* =========================
+   Адаптация секции заявки
+   ========================= */
+
+  .request {
+    padding: 64px 0;
+  }
+
+  /* Переходим на одну колонку */
+  .request__container {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  /* Текстовая часть секции */
+  .request__content {
+    padding-top: 0;
+  }
+
+  .request__label {
+    margin-bottom: 12px;
+  }
+
+  .request__title {
+    max-width: 650px;
+    margin-bottom: 20px;
+
+    font-size: 36px;
+    letter-spacing: -1px;
+  }
+
+  .request__title span {
+    display: inline;
+  }
+
+  .request__description {
+    max-width: 650px;
+    margin-bottom: 12px;
+
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* Преимущества */
+  .request__advantages {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+
+    margin-top: 24px;
+    padding-top: 20px;
+  }
+
+  .request__advantage {
+    gap: 8px;
+
+    font-size: 13px;
+  }
+
+  /* Карточка формы */
+  .request-form {
+    padding: 24px;
+    gap: 16px;
+  }
+
+  .request-form__title {
+    font-size: 24px;
+  }
+
+  .request-form__description {
+    margin-top: -6px;
+    margin-bottom: 4px;
+
+    font-size: 14px;
+  }
+
+  /* Поля формы */
+  .request-form__field {
+    gap: 6px;
+  }
+
+  .request-form__input {
+    min-height: 48px;
+    padding: 12px 14px;
+
+    font-size: 16px;
+  }
+
+  .request-form__textarea {
+    min-height: 100px;
+  }
+
+  .request-form__row {
+    gap: 12px;
+  }
+
+  /* Кнопка отправки */
+  .request-form__submit {
+    min-height: 50px;
+    padding: 12px 20px;
+
+    font-size: 14px;
+  }
+}
+
+/* ==================================
+   Адаптив: небольшие планшеты
+   и большие смартфоны
+   До 767px
+   ================================== */
+
+@media (max-width: 767px) {
+/* =========================
+   Адаптация секции сделок
+   ========================= */
+
+  .cases {
+    padding: 48px 0;
+  }
+
+  .cases__heading {
+    margin-bottom: 24px;
+  }
+
+  .cases__title {
+    margin-bottom: 12px;
+
+    font-size: 32px;
+  }
+
+  .cases__description {
+    font-size: 15px;
+  }
+
+  /* Карусель автомобилей */
+  .cases__grid {
+    --cases-gap: 12px;
+  }
+
+  /* Карточки управления каруселью */
+  .cases__controls {
+    gap: 8px;
+  }
+
+  .cases__arrow {
+    width: 40px;
+    height: 40px;
+  }
+
+  /* =========================
+   Адаптация этапов работы
+   ========================= */
+
+  .process {
+    padding: 48px 0;
+  }
+
+  .process__heading {
+    margin-bottom: 24px;
+  }
+
+  .process__title {
+    margin-bottom: 12px;
+
+    font-size: 32px;
+  }
+
+  .process__description {
+    font-size: 15px;
+  }
+
+  /* Сетка этапов */
+  .process__list {
+    gap: 24px;
+  }
+
+  /* Номера этапов */
+  .process-step__number {
+    width: 48px;
+    height: 48px;
+
+    margin-bottom: 12px;
+
+    font-size: 20px;
+  }
+
+  /* Корректируем положение соединительной линии */
+  .process-step:nth-child(odd)::before {
+    top: 24px;
+    left: 24px;
+  }
+
+  /* Заголовки этапов */
+  .process-step__title {
+    font-size: 18px;
+  }
+
+  /* Описание этапов */
+  .process-step__description {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  /* =========================
+   Адаптация секции FAQ
+   ========================= */
+
+  .faq {
+    padding: 48px 0;
+  }
+
+  .faq__container {
+    gap: 24px;
+  }
+
+  .faq__title {
+    font-size: 32px;
+  }
+
+  .faq__heading {
+    gap: 12px 16px;
+  }
+
+  .faq__button {
+    min-height: 44px;
+    padding: 10px 16px;
+  }
+
+  /* Раскрывающиеся вопросы */
+  .faq-item__question {
+    padding: 14px 0;
+    gap: 12px;
+  }
+
+  /* Текст ответа */
+  .faq-item__answer {
+    padding-right: 36px;
+    padding-bottom: 16px;
+  }
+
+  /* =========================
+   Адаптация секции заявки
+   ========================= */
+
+  .request {
+    padding: 48px 0;
+  }
+
+  .request__container {
+    gap: 24px;
+  }
+
+  /* Текстовая часть секции */
+  .request__title {
+    margin-bottom: 16px;
+
+    font-size: 32px;
+  }
+
+  .request__description {
+    font-size: 15px;
+  }
+
+  /* Преимущества */
+  .request__advantages {
+    gap: 10px 16px;
+
+    margin-top: 20px;
+    padding-top: 16px;
+  }
+
+  /* Карточка формы */
+  .request-form {
+    padding: 20px;
+    gap: 14px;
+  }
+
+  .request-form__title {
+    font-size: 22px;
+  }
+
+  .request-form__textarea {
+    min-height: 90px;
+  }
+}
+
+/* ==================================
+   Адаптив: смартфоны
+   До 479px
+   ================================== */
+
+@media (max-width: 479px) {
+/* =========================
+   Мобильная адаптация карусели
+   ========================= */
+
+  .cases {
+    padding: 40px 0;
+  }
+
+  .cases__heading {
+    margin-bottom: 20px;
+  }
+
+  .cases__label {
+    margin-bottom: 10px;
+
+    font-size: 11px;
+  }
+
+  .cases__title {
+    margin-bottom: 12px;
+
+    font-size: 28px;
+    letter-spacing: -0.8px;
+  }
+
+  .cases__description {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  /* Управление каруселью */
+  .cases__toolbar {
+    gap: 12px;
+  }
+
+  .cases__controls {
+    gap: 8px;
+  }
+
+  .cases__arrow {
+    width: 40px;
+    height: 40px;
+  }
+
+  .cases__arrow img {
+    width: 18px;
+    height: 18px;
+  }
+
+  /* Одна карточка и часть следующей */
+  .cases__grid {
+    --cases-gap: 12px;
+  }
+
+  .cases__grid > .case-card {
+    flex-basis: 82%;
+  }
+
+  /* Фотография автомобиля */
+  .case-card__media {
+    aspect-ratio: 16 / 10;
+  }
+
+  /* Информация об автомобиле */
+  .case-card__content {
+    padding: 14px 16px;
+  }
+
+  .case-card__title {
+    margin-bottom: 6px;
+
+    font-size: 18px;
+  }
+
+  .case-card__details {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  /* =========================
+   Мобильная адаптация этапов работы
+   ========================= */
+
+  .process {
+    padding: 40px 0;
+  }
+
+  .process__heading {
+    margin-bottom: 24px;
+  }
+
+  .process__label {
+    margin-bottom: 10px;
+
+    font-size: 11px;
+  }
+
+  .process__title {
+    margin-bottom: 12px;
+
+    font-size: 28px;
+    letter-spacing: -0.8px;
+  }
+
+  .process__description {
+    font-size: 14px;
+  }
+
+  /* Вертикальная последовательность этапов */
+  .process__list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  /* Расположение номера и текста */
+  .process-step {
+    display: grid;
+
+    grid-template-columns: 44px minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+
+    align-items: start;
+    gap: 6px 14px;
+  }
+
+  /* Убираем горизонтальные соединительные линии */
+  .process-step:nth-child(odd)::before {
+    content: none;
+  }
+
+  /* Вертикальная соединительная линия */
+  .process-step:not(:last-child)::before {
+    content: "";
+
+    position: absolute;
+
+    top: 22px;
+    bottom: -20px;
+    left: 22px;
+
+    width: 0;
+
+    border-top: none;
+    border-left: 1px dashed var(--color-border);
+  }
+
+  /* Номера этапов */
+  .process-step__number {
+    grid-column: 1;
+    grid-row: 1 / 3;
+
+    width: 44px;
+    height: 44px;
+
+    margin-bottom: 0;
+
+    font-size: 18px;
+  }
+
+  /* Заголовки этапов */
+  .process-step__title {
+    grid-column: 2;
+    grid-row: 1;
+
+    margin-bottom: 0;
+
+    font-size: 16px;
+    line-height: 1.4;
+  }
+
+  /* Описание этапов */
+  .process-step__description {
+    grid-column: 2;
+    grid-row: 2;
+
+    max-width: none;
+
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  /* =========================
+   Мобильная адаптация FAQ
+   ========================= */
+
+  .faq {
+    padding: 40px 0;
+  }
+
+  .faq__container {
+    gap: 24px;
+  }
+
+  /* Заголовок и описание */
+  .faq__heading {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .faq__label {
+    font-size: 11px;
+  }
+
+  .faq__title {
+    margin-bottom: 0;
+
+    font-size: 28px;
+    letter-spacing: -0.8px;
+  }
+
+  .faq__description {
+    max-width: none;
+
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  /* Кнопка обратной связи */
+  .faq__button {
+    width: 100%;
+    min-height: 48px;
+
+    margin-top: 4px;
+    padding: 12px 16px;
+
+    font-size: 14px;
+  }
+
+  /* Раскрывающиеся вопросы */
+  .faq-item__question {
+    gap: 12px;
+    padding: 14px 0;
+
+    font-size: 15px;
+    line-height: 1.4;
+  }
+
+  /* Иконки раскрытия */
+  .faq-item__icon {
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+  }
+
+  /* Текст ответа */
+  .faq-item__answer {
+    padding-right: 0;
+    padding-bottom: 16px;
+
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  /* =========================
+   Мобильная адаптация заявки
+   ========================= */
+
+  .request {
+    padding: 40px 0;
+  }
+
+  .request__container {
+    gap: 20px;
+  }
+
+  /* Текстовая часть секции */
+  .request__label {
+    margin-bottom: 10px;
+
+    font-size: 11px;
+  }
+
+  .request__title {
+    margin-bottom: 12px;
+
+    font-size: 28px;
+    letter-spacing: -0.8px;
+
+    overflow-wrap: anywhere;
+  }
+
+  .request__description {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  /* Преимущества */
+  .request__advantages {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+
+    margin-top: 16px;
+    padding-top: 16px;
+  }
+
+  .request__advantage {
+    font-size: 13px;
+  }
+
+  /* Карточка формы */
+  .request-form {
+    min-width: 0;
+    padding: 16px;
+    gap: 14px;
+  }
+
+  .request-form__title {
+    font-size: 22px;
+  }
+
+  .request-form__description {
+    font-size: 14px;
+  }
+
+  /* Поля формы */
+  .request-form__field {
+    min-width: 0;
+  }
+
+  .request-form__input {
+    width: 100%;
+    min-height: 48px;
+
+    padding: 12px;
+
+    font-size: 16px;
+  }
+
+  .request-form__textarea {
+    min-height: 90px;
+  }
+
+  /* Имя и телефон друг под другом */
+  .request-form__row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  /* Кнопка отправки */
+  .request-form__submit {
+    width: 100%;
+    min-height: 48px;
+
+    font-size: 14px;
+  }
+}

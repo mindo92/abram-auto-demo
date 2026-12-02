@@ -1,0 +1,32 @@
+:root {
+  /* Colors */
+  --color-bg: #151b18;
+  --color-card: #222b26;
+
+  --color-accent: #22c55e;
+  --color-accent-light: #4ade80;
+  --color-accent-hover: #16a34a;
+
+  --color-text: #f5f7f5;
+  --color-text-muted: #b5bfb9;
+  --color-border: #344139;
+
+  /* Typography */
+  --font-main: "Manrope", sans-serif;
+
+  /* Layout */
+  --container-width: 1280px;
+  --container-padding: 24px;
+
+  /* Border radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+
+  /* Transitions */
+  --transition: 0.3s ease;
+
+  /* Дополнительные оттенки фона */
+  --color-bg-alt: #1b231e;
+  --color-bg-dark: #101512;
+}

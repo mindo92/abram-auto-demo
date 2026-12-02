@@ -1,0 +1,1384 @@
+/* =========================
+   Активный пункт навигации
+   ========================= */
+
+.header__link[aria-current="page"] {
+  color: var(--color-accent);
+}
+
+/* =========================
+   Хлебные крошки
+   ========================= */
+
+.breadcrumbs {
+  margin-bottom: 40px;
+}
+
+.breadcrumbs__list {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  color: var(--color-text-muted);
+
+  font-size: 13px;
+}
+
+.breadcrumbs__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.breadcrumbs__item + .breadcrumbs__item::before {
+  content: "/";
+  color: var(--color-text-muted);
+}
+
+.breadcrumbs__link {
+  transition: color var(--transition);
+}
+
+.breadcrumbs__link:hover {
+  color: var(--color-accent);
+}
+
+.breadcrumbs__item[aria-current="page"] {
+  color: var(--color-text);
+}
+
+/* =========================
+   Первый экран услуги
+   ========================= */
+
+.service-hero {
+  padding: 32px 0 80px;
+
+  background-color: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.service-hero__grid {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.05fr)
+    minmax(0, 0.95fr);
+
+  align-items: center;
+  gap: 48px;
+}
+
+/* Текстовая часть */
+
+.service-hero__content {
+  min-width: 0;
+}
+
+.service-hero__label {
+  margin-bottom: 20px;
+
+  color: var(--color-accent-light);
+
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.service-hero__title {
+  margin-bottom: 24px;
+
+  font-size: clamp(36px, 4vw, 56px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -1.8px;
+}
+
+.service-hero__title span {
+  display: block;
+
+  color: var(--color-accent);
+}
+
+.service-hero__description {
+  max-width: 540px;
+  margin-bottom: 32px;
+
+  color: var(--color-text-muted);
+
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+/* Кнопка заявки */
+
+.service-hero__actions {
+  display: flex;
+  align-items: center;
+
+  margin-bottom: 32px;
+}
+
+.service-hero__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+
+  min-height: 56px;
+  padding: 14px 28px;
+
+  background-color: var(--color-accent);
+  color: var(--color-bg);
+
+  border-radius: var(--radius-sm);
+
+  font-size: 15px;
+  font-weight: 800;
+
+  transition:
+    background-color var(--transition),
+    transform var(--transition);
+}
+
+.service-hero__button:hover {
+  background-color: var(--color-accent-hover);
+  transform: translateY(-2px);
+}
+
+.service-hero__button span {
+  font-size: 22px;
+}
+
+/* Преимущества услуги */
+
+.service-hero__advantages {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  padding-top: 24px;
+
+  border-top: 1px solid var(--color-border);
+}
+
+.service-hero__advantage {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.service-hero__advantage::before {
+  content: "";
+
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+
+  background-color: var(--color-accent);
+  border-radius: 50%;
+}
+
+/* Изображение услуги */
+
+.service-hero__media {
+  position: relative;
+
+  min-width: 0;
+  overflow: hidden;
+
+  background-color: var(--color-card);
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.service-hero__image {
+  display: block;
+
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Подпись поверх изображения */
+
+.service-hero__caption {
+  position: absolute;
+
+  right: 16px;
+  bottom: 16px;
+  left: 16px;
+
+  padding: 20px 24px;
+
+  background-color: var(--color-card);
+
+  border-top: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.service-hero__caption-title {
+  margin-bottom: 8px;
+
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.service-hero__caption-label {
+  color: var(--color-accent-light);
+
+  font-size: 12px;
+  font-weight: 700;
+}
+
+
+/* =========================
+   Категории автомобилей
+   ========================= */
+
+.buyout-types ,
+  /* =========================
+   Категории автомобилей
+   ========================= */
+
+.service-types{
+  padding: 100px 0;
+
+  background-color: var(--color-bg-alt);
+
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* Заголовок секции */
+
+.buyout-types__heading ,
+  /* Заголовок секции */
+
+.service-types__heading{
+  margin-bottom: 40px;
+}
+
+.buyout-types__label ,
+  .service-types__label{
+  margin-bottom: 16px;
+
+  color: var(--color-accent-light);
+
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.buyout-types__title ,
+  .service-types__title{
+  max-width: 800px;
+  margin-bottom: 20px;
+
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -1.5px;
+}
+
+.buyout-types__title span ,
+  .service-types__title span{
+  display: block;
+
+  color: var(--color-accent);
+}
+
+.buyout-types__description ,
+  .service-types__description{
+  max-width: 680px;
+
+  color: var(--color-text-muted);
+
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+/* Сетка категорий */
+
+.buyout-types__grid ,
+  /* Сетка категорий */
+
+.service-types__grid{
+  display: grid;
+
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+/* Карточка категории */
+
+.buyout-card ,
+  /* Карточка категории */
+
+.service-type-card{
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+  padding: 28px;
+
+  background-color: var(--color-card);
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+
+  transition: border-color var(--transition);
+}
+
+.buyout-card:hover ,
+  .service-type-card:hover{
+  border-color: var(--color-accent);
+}
+
+/* Верхняя часть карточки */
+
+.buyout-card__top ,
+  /* Верхняя часть карточки */
+
+.service-type-card__top{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 32px;
+}
+
+.buyout-card__icon ,
+  .service-type-card__icon{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 56px;
+  height: 56px;
+
+  background-color: var(--color-bg);
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.buyout-card__number ,
+  .service-type-card__number{
+  color: var(--color-text-muted);
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Содержимое карточки */
+
+.buyout-card__title ,
+  /* Содержимое карточки */
+
+.service-type-card__title{
+  margin-bottom: 16px;
+
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.buyout-card__description ,
+  .service-type-card__description{
+  color: var(--color-text-muted);
+
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* =========================
+   Преимущества автовыкупа
+   ========================= */
+
+.buyout-benefits ,
+  /* =========================
+   Преимущества автовыкупа
+   ========================= */
+
+.service-benefits{
+  padding: 100px 0;
+
+  background-color: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.buyout-benefits__container ,
+  .service-benefits__container{
+  display: grid;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  align-items: center;
+  gap: 80px;
+}
+
+/* Текстовая часть */
+
+.buyout-benefits__label ,
+  /* Текстовая часть */
+
+.service-benefits__label{
+  margin-bottom: 16px;
+
+  color: var(--color-accent-light);
+
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.buyout-benefits__title ,
+  .service-benefits__title{
+  margin-bottom: 24px;
+
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -1.5px;
+}
+
+.buyout-benefits__title span ,
+  .service-benefits__title span{
+  display: block;
+
+  color: var(--color-accent);
+}
+
+.buyout-benefits__description ,
+  .service-benefits__description{
+  max-width: 500px;
+  margin-bottom: 32px;
+
+  color: var(--color-text-muted);
+
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+/* Список преимуществ */
+
+.buyout-benefits__list ,
+  /* Список преимуществ */
+
+.service-benefits__list{
+  display: flex;
+  flex-direction: column;
+}
+
+/* Отдельное преимущество */
+
+.buyout-benefit ,
+  /* Отдельное преимущество */
+
+.service-benefit{
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+
+  padding: 24px 0;
+
+  border-bottom: 1px solid var(--color-border);
+}
+
+.buyout-benefit:first-child ,
+  .service-benefit:first-child{
+  padding-top: 0;
+}
+
+.buyout-benefit:last-child ,
+  .service-benefit:last-child{
+  padding-bottom: 0;
+
+  border-bottom: none;
+}
+
+.buyout-benefit__number ,
+  .service-benefit__number{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  width: 52px;
+  height: 52px;
+
+  background-color: var(--color-card);
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+
+  color: var(--color-accent);
+
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.buyout-benefit__title ,
+  .service-benefit__title{
+  margin-bottom: 8px;
+
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.buyout-benefit__description ,
+  .service-benefit__description{
+  color: var(--color-text-muted);
+
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+
+/* =========================
+   Формирование цены выкупа
+   ========================= */
+
+.buyout-price ,
+  /* =========================
+   Формирование цены выкупа
+   ========================= */
+
+.service-details{
+  padding: 100px 0;
+  background-color: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.buyout-price__heading ,
+  .service-details__heading{
+  margin-bottom: 40px;
+}
+
+.buyout-price__label,
+  .service-details__label,
+.buyout-price__offer-label ,
+  .service-details__offer-label{
+  margin-bottom: 16px;
+  color: var(--color-accent-light);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.buyout-price__title ,
+  .service-details__title{
+  margin-bottom: 20px;
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -1.5px;
+}
+
+.buyout-price__title span ,
+  .service-details__title span{
+  display: block;
+  color: var(--color-accent);
+}
+
+.buyout-price__description ,
+  .service-details__description{
+  max-width: 680px;
+  color: var(--color-text-muted);
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.buyout-price__grid ,
+  .service-details__grid{
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: stretch;
+  gap: 48px;
+}
+
+/* Факторы оценки */
+
+.buyout-price__factors ,
+  /* Факторы оценки */
+
+.service-details__factors{
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.price-factor ,
+  .service-detail{
+  min-width: 0;
+  padding: 24px;
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.price-factor__icon ,
+  .service-detail__icon{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 20px;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.price-factor__title ,
+  .service-detail__title{
+  margin-bottom: 12px;
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.price-factor__description ,
+  .service-detail__description{
+  color: var(--color-text-muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* Пояснение разницы между выкупом и самостоятельной продажей */
+
+.buyout-price__offer ,
+  /* Пояснение разницы между выкупом и самостоятельной продажей */
+
+.service-details__offer{
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-width: 0;
+  padding: 36px;
+  background-color: var(--color-bg-dark);
+  border: 1px solid var(--color-border);
+  border-top: 2px solid var(--color-accent);
+  border-radius: var(--radius-lg);
+}
+
+.buyout-price__offer-title ,
+  .service-details__offer-title{
+  margin-bottom: 20px;
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+}
+
+.buyout-price__offer-description ,
+  .service-details__offer-description{
+  margin-bottom: 20px;
+  color: var(--color-text-muted);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.buyout-price__offer .service-hero__button ,
+  .service-details__offer .service-hero__button{
+  margin-top: 8px;
+}
+
+/* Чередуем фон секций на странице автовыкупа */
+
+.buyout-page .process,
+  /* Чередуем фон секций на странице автовыкупа */
+
+:is(.selection-page, .inspection-page, .sale-page) .process,
+.buyout-page .cases ,
+  :is(.selection-page, .inspection-page, .sale-page) .cases{
+  background-color: var(--color-bg-alt);
+}
+
+.buyout-page .faq ,
+  :is(.selection-page, .inspection-page, .sale-page) .faq{
+  background-color: var(--color-bg);
+}
+
+/* Уведомление о тестовом режиме формы */
+
+.request-form__demo {
+  padding: 12px 14px;
+  color: var(--color-text-muted);
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.request-form__input[aria-invalid="true"] {
+  border-color: #F87171;
+}
+
+/* =========================
+   Шесть направлений работы
+   ========================= */
+
+.service-types--six .service-types__grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* Перелинковка между услугами */
+.service-related-link {
+  display: inline-block;
+  margin-top: 20px;
+  color: var(--color-accent-light);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.service-related-link:hover {
+  color: var(--color-text);
+}
+
+/* =========================
+   Сравнение вариантов продажи
+   ========================= */
+
+.sale-compare {
+  padding: 100px 0;
+  background-color: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.sale-compare__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.sale-option {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding: 32px;
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.sale-option--accent {
+  border-color: var(--color-accent);
+}
+
+.sale-option__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 24px;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.sale-option__title {
+  margin-bottom: 12px;
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.sale-option__description {
+  margin-bottom: 24px;
+  color: var(--color-text-muted);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.sale-option__list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  margin-bottom: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--color-border);
+}
+
+.sale-option__list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.sale-option__list li::before {
+  content: "";
+  flex-shrink: 0;
+  width: 7px;
+  height: 7px;
+  margin-top: 9px;
+  background-color: var(--color-accent);
+  border-radius: 50%;
+}
+
+.sale-option .service-hero__button {
+  margin-top: auto;
+}
+
+.sale-option__button--secondary {
+  color: var(--color-text);
+  background-color: transparent;
+  border: 1px solid var(--color-border);
+}
+
+.sale-option__button--secondary:hover {
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  border-color: var(--color-accent);
+}
+
+/* ==================================
+   Адаптив: небольшие ноутбуки
+   До 1199px
+   ================================== */
+
+@media (max-width: 1199px) {
+  .service-hero__grid,
+  .buyout-benefits__container ,
+  .service-benefits__container{
+    gap: 40px;
+  }
+
+  .buyout-card ,
+  .service-type-card{
+    padding: 22px;
+  }
+
+  .buyout-card__title ,
+  .service-type-card__title{
+    font-size: 19px;
+  }
+
+  .buyout-price__grid ,
+  .service-details__grid{
+    gap: 28px;
+  }
+
+  .buyout-price__offer ,
+  .service-details__offer{
+    padding: 28px;
+  }
+}
+
+/* ==================================
+   Адаптив: планшеты
+   До 991px
+   ================================== */
+
+@media (max-width: 991px) {
+  .sale-compare {
+    padding: 64px 0;
+  }
+
+  .sale-option {
+    padding: 24px;
+  }
+
+  .sale-option__title {
+    font-size: 24px;
+  }
+
+  .service-types--six .service-types__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .service-hero {
+    padding: 24px 0 64px;
+  }
+
+  .breadcrumbs {
+    margin-bottom: 28px;
+  }
+
+  .service-hero__grid {
+    gap: 24px;
+  }
+
+  .service-hero__title {
+    margin-bottom: 20px;
+    font-size: 36px;
+    letter-spacing: -1px;
+  }
+
+  .service-hero__description {
+    margin-bottom: 24px;
+    font-size: 16px;
+  }
+
+  .service-hero__actions {
+    margin-bottom: 24px;
+  }
+
+  .service-hero__caption {
+    position: static;
+    padding: 16px;
+    border-radius: 0;
+  }
+
+  .service-hero__caption-title {
+    font-size: 18px;
+  }
+
+  .buyout-types,
+  .service-types,
+  .buyout-benefits,
+  .service-benefits,
+  .buyout-price ,
+  .service-details{
+    padding: 64px 0;
+  }
+
+  .buyout-types__heading,
+  .service-types__heading,
+  .buyout-price__heading ,
+  .service-details__heading{
+    margin-bottom: 28px;
+  }
+
+  .buyout-types__label,
+  .service-types__label,
+  .buyout-benefits__label,
+  .service-benefits__label,
+  .buyout-price__label ,
+  .service-details__label{
+    margin-bottom: 12px;
+  }
+
+  .buyout-types__title,
+  .service-types__title,
+  .buyout-benefits__title,
+  .service-benefits__title,
+  .buyout-price__title ,
+  .service-details__title{
+    margin-bottom: 16px;
+    font-size: 36px;
+    letter-spacing: -1px;
+  }
+
+  .buyout-types__description,
+  .service-types__description,
+  .buyout-benefits__description,
+  .service-benefits__description,
+  .buyout-price__description ,
+  .service-details__description{
+    font-size: 16px;
+  }
+
+  .buyout-types__grid ,
+  .service-types__grid{
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .buyout-card__top ,
+  .service-type-card__top{
+    margin-bottom: 24px;
+  }
+
+  .buyout-benefits__container ,
+  .service-benefits__container{
+    gap: 32px;
+  }
+
+  .buyout-benefit ,
+  .service-benefit{
+    gap: 16px;
+    padding: 20px 0;
+  }
+
+  .buyout-benefit__number ,
+  .service-benefit__number{
+    width: 44px;
+    height: 44px;
+  }
+
+  .buyout-benefit__title ,
+  .service-benefit__title{
+    font-size: 19px;
+  }
+
+  .buyout-price__grid ,
+  .service-details__grid{
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .buyout-price__factors ,
+  .service-details__factors{
+    gap: 16px;
+  }
+
+  .buyout-price__offer ,
+  .service-details__offer{
+    padding: 28px;
+  }
+}
+
+/* ==================================
+   Адаптив: небольшие планшеты
+   До 767px
+   ================================== */
+
+@media (max-width: 767px) {
+  .sale-compare {
+    padding: 48px 0;
+  }
+
+  .sale-compare__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .service-hero {
+    padding: 24px 0 48px;
+  }
+
+  .service-hero__grid,
+  .buyout-benefits__container ,
+  .service-benefits__container{
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .service-hero__description {
+    max-width: none;
+  }
+
+  .service-hero__image {
+    aspect-ratio: 16 / 10;
+  }
+
+  .buyout-types,
+  .service-types,
+  .buyout-benefits,
+  .service-benefits,
+  .buyout-price ,
+  .service-details{
+    padding: 48px 0;
+  }
+
+  .buyout-benefits__description ,
+  .service-benefits__description{
+    margin-bottom: 24px;
+  }
+
+  .price-factor ,
+  .service-detail{
+    padding: 20px;
+  }
+
+  .price-factor__title ,
+  .service-detail__title{
+    font-size: 18px;
+  }
+}
+
+/* ==================================
+   Адаптив: смартфоны
+   До 479px
+   ================================== */
+
+@media (max-width: 479px) {
+  .sale-compare {
+    padding: 40px 0;
+  }
+
+  .sale-option {
+    padding: 18px;
+  }
+
+  .sale-option__title {
+    font-size: 22px;
+  }
+
+  .sale-option__description,
+  .sale-option__list li {
+    font-size: 14px;
+  }
+
+  .sale-option__icon {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 18px;
+  }
+
+  .service-types--six .service-types__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .service-hero {
+    padding: 20px 0 40px;
+  }
+
+  .breadcrumbs {
+    margin-bottom: 24px;
+  }
+
+  .breadcrumbs__list {
+    font-size: 12px;
+  }
+
+  .service-hero__grid {
+    gap: 24px;
+  }
+
+  .service-hero__label,
+  .buyout-types__label,
+  .service-types__label,
+  .buyout-benefits__label,
+  .service-benefits__label,
+  .buyout-price__label,
+  .service-details__label,
+  .buyout-price__offer-label ,
+  .service-details__offer-label{
+    margin-bottom: 12px;
+    font-size: 11px;
+  }
+
+  .service-hero__title,
+  .buyout-types__title,
+  .service-types__title,
+  .buyout-benefits__title,
+  .service-benefits__title,
+  .buyout-price__title ,
+  .service-details__title{
+    margin-bottom: 16px;
+    font-size: clamp(26px, 7.8vw, 32px);
+    letter-spacing: -0.7px;
+  }
+
+  .service-hero__description,
+  .buyout-types__description,
+  .service-types__description,
+  .buyout-benefits__description,
+  .service-benefits__description,
+  .buyout-price__description ,
+  .service-details__description{
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .service-hero__button {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 16px;
+    gap: 12px;
+    font-size: 14px;
+  }
+
+  .service-hero__advantages {
+    gap: 10px;
+    padding-top: 16px;
+  }
+
+  .service-hero__advantage {
+    font-size: 13px;
+  }
+
+  .service-hero__image {
+    aspect-ratio: 4 / 3;
+  }
+
+  .service-hero__caption {
+    padding: 14px;
+  }
+
+  .service-hero__caption-title {
+    font-size: 16px;
+  }
+
+  .service-hero__caption-label {
+    font-size: 11px;
+  }
+
+  .buyout-types,
+  .service-types,
+  .buyout-benefits,
+  .service-benefits,
+  .buyout-price ,
+  .service-details{
+    padding: 40px 0;
+  }
+
+  .buyout-types__heading,
+  .service-types__heading,
+  .buyout-price__heading ,
+  .service-details__heading{
+    margin-bottom: 24px;
+  }
+
+  .buyout-types__grid,
+  .service-types__grid,
+  .buyout-price__factors ,
+  .service-details__factors{
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .buyout-card,
+  .service-type-card,
+  .price-factor ,
+  .service-detail{
+    padding: 18px;
+  }
+
+  .buyout-card__top ,
+  .service-type-card__top{
+    margin-bottom: 16px;
+  }
+
+  .buyout-card__icon ,
+  .service-type-card__icon{
+    width: 48px;
+    height: 48px;
+  }
+
+  .buyout-card__title ,
+  .service-type-card__title{
+    margin-bottom: 8px;
+    font-size: 18px;
+  }
+
+  .buyout-benefit__title ,
+  .service-benefit__title{
+    font-size: 18px;
+  }
+
+  .buyout-benefit__description,
+  .service-benefit__description,
+  .buyout-price__offer-description ,
+  .service-details__offer-description{
+    font-size: 14px;
+  }
+
+  .price-factor ,
+  .service-detail{
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .price-factor__icon ,
+  .service-detail__icon{
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    margin-bottom: 0;
+  }
+
+  .price-factor__title ,
+  .service-detail__title{
+    margin-bottom: 8px;
+  }
+
+  .buyout-price__offer ,
+  .service-details__offer{
+    padding: 20px;
+  }
+
+  .buyout-price__offer-title ,
+  .service-details__offer-title{
+    font-size: 24px;
+  }
+}
+
+/* ==================================
+   Адаптив: компактные смартфоны
+   До 395px
+   ================================== */
+
+@media (max-width: 395px) {
+  .service-hero__title {
+    font-size: clamp(25px, 8vw, 29px);
+  }
+
+  .buyout-benefit ,
+  .service-benefit{
+    gap: 12px;
+  }
+
+  .buyout-benefit__number ,
+  .service-benefit__number{
+    width: 40px;
+    height: 40px;
+    font-size: 14px;
+  }
+
+  .buyout-price__offer ,
+  .service-details__offer{
+    padding: 16px;
+  }
+
+  .price-factor ,
+  .service-detail{
+    gap: 12px;
+  }
+}
+
+/* Учитываем настройки уменьшения анимаций */
+
+@media (prefers-reduced-motion: reduce) {
+  .breadcrumbs__link,
+  .service-hero__button,
+  .buyout-card,
+  .service-type-card,
+  .buyout-page .case-card,
+  :is(.selection-page, .inspection-page, .sale-page) .case-card,
+  .buyout-page .case-card__image,
+  :is(.selection-page, .inspection-page, .sale-page) .case-card__image,
+  .buyout-page .faq-item__question,
+  :is(.selection-page, .inspection-page, .sale-page) .faq-item__question,
+  .buyout-page .faq-item__icon,
+  :is(.selection-page, .inspection-page, .sale-page) .faq-item__icon,
+  .buyout-page .faq-item__icon::before,
+  :is(.selection-page, .inspection-page, .sale-page) .faq-item__icon::before,
+  .buyout-page .faq-item__icon::after,
+  :is(.selection-page, .inspection-page, .sale-page) .faq-item__icon::after,
+  .buyout-page .faq__button,
+  :is(.selection-page, .inspection-page, .sale-page) .faq__button,
+  .buyout-page .request-form__input,
+  :is(.selection-page, .inspection-page, .sale-page) .request-form__input,
+  .buyout-page .request-form__submit ,
+  :is(.selection-page, .inspection-page, .sale-page) .request-form__submit{
+    transition: none;
+  }
+
+  .service-hero__button:hover,
+  .buyout-page .case-card:hover,
+  :is(.selection-page, .inspection-page, .sale-page) .case-card:hover,
+  .buyout-page .case-card:hover .case-card__image,
+  :is(.selection-page, .inspection-page, .sale-page) .case-card:hover .case-card__image,
+  .buyout-page .request-form__submit:hover,
+  :is(.selection-page, .inspection-page, .sale-page) .request-form__submit:hover,
+  .buyout-page .request-form__submit:active ,
+  :is(.selection-page, .inspection-page, .sale-page) .request-form__submit:active{
+    transform: none;
+  }
+}

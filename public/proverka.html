@@ -1,0 +1,883 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Основные SEO-настройки -->
+    <title>Проверка автомобиля перед покупкой в Красноярске — ABRAM AUTO</title>
+
+    <meta
+      name="description"
+      content="Проверка авто перед покупкой в Красноярске и окрестностях. Осмотр кузова, технического состояния, истории и документов. Поможем оценить риски покупки."
+    />
+
+    <meta name="robots" content="index, follow" />
+
+    <!-- Определяем поддержку JavaScript до отрисовки страницы -->
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+
+    <!-- Иконка сайта -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="../site/img/icons/favicon.svg"
+    />
+
+    <!-- Подключение стилей -->
+    <link rel="stylesheet" href="../site/css/fonts.css" />
+    <link rel="stylesheet" href="../site/css/reset.css" />
+    <link rel="stylesheet" href="../site/css/variables.css" />
+    <link rel="stylesheet" href="../site/css/global.css" />
+    <link rel="stylesheet" href="../site/css/header.css" />
+    <link rel="stylesheet" href="../site/css/components.css" />
+    <link rel="stylesheet" href="../site/css/services.css" />
+    <link rel="stylesheet" href="../site/css/footer.css" />
+    <link rel="stylesheet" href="../site/css/animations.css" />
+
+    <script src="../site/scripts/main.js" defer></script>
+  </head>
+  <body class="inspection-page">
+    <!-- Шапка сайта -->
+    <header class="header">
+      <div class="container header__container">
+        <a class="header__logo" href="index.html"> ABRAM <span>AUTO</span> </a>
+
+        <!-- Основная навигация -->
+        <nav
+          class="header__nav"
+          id="header-nav"
+          aria-label="Основная навигация"
+        >
+          <ul class="header__list">
+            <li class="header__item">
+              <a class="header__link" href="vykup.html">
+                Автовыкуп
+              </a>
+            </li>
+
+            <li class="header__item">
+              <a class="header__link" href="podbor.html"> Автоподбор </a>
+            </li>
+
+            <li class="header__item">
+              <a class="header__link" href="proverka.html" aria-current="page"> Проверка авто </a>
+            </li>
+
+            <li class="header__item">
+              <a class="header__link" href="prodazha.html">
+                Помощь в продаже
+              </a>
+            </li>
+
+            <li class="header__item">
+              <a class="header__link" href="index.html#about"> О нас </a>
+            </li>
+            <!-- Кнопка заявки в мобильном меню -->
+            <li class="header__item header__item--mobile">
+              <a class="header__button" href="#request">
+                Оставить заявку
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <!-- Контакты и кнопка заявки -->
+        <div class="header__actions">
+          <a
+            class="header__phone"
+            href="tel:+7XXXXXXXXXX"
+            aria-label="Позвонить нам"
+          >
+            <img
+              class="header__phone-icon"
+              src="../site/img/icons/phone.svg"
+              width="20"
+              height="20"
+              alt=""
+            />
+
+            <span class="header__phone-info">
+              <span class="header__phone-number"> +7 (XXX) XXX-XX-XX </span>
+
+              <span class="header__phone-label"> Позвонить нам </span>
+            </span>
+          </a>
+
+          <a class="header__button" href="#request"> Оставить заявку </a>
+          <!-- Кнопка мобильного меню -->
+          <button
+            class="header__burger"
+            type="button"
+            aria-label="Открыть меню"
+            aria-expanded="false"
+            aria-controls="header-nav"
+          >
+            <img
+              class="header__burger-icon"
+              src="../site/img/icons/menu.svg"
+              width="24"
+              height="24"
+              alt=""
+            />
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main">
+      <!-- Первый экран услуги -->
+      <section class="service-hero">
+        <div class="container">
+          <!-- Хлебные крошки -->
+          <nav class="breadcrumbs" aria-label="Хлебные крошки">
+            <ol class="breadcrumbs__list">
+              <li class="breadcrumbs__item">
+                <a class="breadcrumbs__link" href="index.html"> Главная </a>
+              </li>
+
+              <li class="breadcrumbs__item" aria-current="page">Проверка авто</li>
+            </ol>
+          </nav>
+
+          <div class="service-hero__grid">
+            <!-- Текстовая часть -->
+            <div class="service-hero__content">
+              <p class="service-hero__label">Красноярск и окрестности</p>
+
+              <h1 class="service-hero__title">
+                Проверка автомобиля
+                <span>перед покупкой.</span>
+              </h1>
+
+              <p class="service-hero__description">
+                Уже нашли подходящий автомобиль? Поможем оценить его состояние, выявить доступные при осмотре недостатки и принять взвешенное решение.
+              </p>
+
+              <!-- Кнопка заявки -->
+              <div class="service-hero__actions">
+                <a class="service-hero__button" href="#request">
+                  Заказать проверку
+
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+
+              <!-- Краткие преимущества -->
+              <ul class="service-hero__advantages">
+                <li class="service-hero__advantage">Выезд к автомобилю</li>
+                <li class="service-hero__advantage">Проверка истории и состояния</li>
+                <li class="service-hero__advantage">Независимая оценка</li>
+              </ul>
+            </div>
+
+            <!-- Изображение услуги -->
+            <div class="service-hero__media">
+              <img
+                class="service-hero__image"
+                src="../site/img/home/inspection.webp"
+                alt=""
+                fetchpriority="high"
+              />
+
+              <div class="service-hero__caption">
+                <p class="service-hero__caption-title">
+                  Знайте, что покупаете.
+                </p>
+
+                <p class="service-hero__caption-label">
+                  ABRAM AUTO / Красноярск
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Что входит в услугу -->
+      <section class="service-types service-types--six" id="checks">
+        <div class="container">
+          <div class="service-types__heading">
+            <p class="service-types__label">Что проверяем</p>
+            <h2 class="service-types__title">
+              Комплексная проверка
+              <span>автомобиля.</span>
+            </h2>
+            <p class="service-types__description">Согласуем объём осмотра заранее. Оцениваем доступные элементы автомобиля, документы и сведения об истории.</p>
+          </div>
+
+          <!-- Направления работы -->
+          <div class="service-types__grid">
+            <article class="service-type-card">
+              <div class="service-type-card__top">
+                <div class="service-type-card__icon">
+                  <img src="../site/img/icons/car-damage.svg" width="28" height="28" alt="" />
+                </div>
+                <span class="service-type-card__number">01</span>
+              </div>
+              <h3 class="service-type-card__title">Кузов</h3>
+              <p class="service-type-card__description">Следы ДТП, окрасы, кузовной ремонт, коррозия и состояние доступных элементов.</p>
+            </article>
+
+            <article class="service-type-card">
+              <div class="service-type-card__top">
+                <div class="service-type-card__icon">
+                  <img src="../site/img/icons/wrench.svg" width="28" height="28" alt="" />
+                </div>
+                <span class="service-type-card__number">02</span>
+              </div>
+              <h3 class="service-type-card__title">Двигатель и трансмиссия</h3>
+              <p class="service-type-card__description">Работа двигателя и коробки передач, утечки, посторонние звуки и признаки неисправностей.</p>
+            </article>
+
+            <article class="service-type-card">
+              <div class="service-type-card__top">
+                <div class="service-type-card__icon">
+                  <img src="../site/img/icons/diagnostics.svg" width="28" height="28" alt="" />
+                </div>
+                <span class="service-type-card__number">03</span>
+              </div>
+              <h3 class="service-type-card__title">Компьютерная диагностика</h3>
+              <p class="service-type-card__description">Считывание доступных ошибок электронных блоков при наличии совместимого оборудования и согласованной возможности проверки.</p>
+            </article>
+
+            <article class="service-type-card">
+              <div class="service-type-card__top">
+                <div class="service-type-card__icon">
+                  <img src="../site/img/icons/car-seat.svg" width="28" height="28" alt="" />
+                </div>
+                <span class="service-type-card__number">04</span>
+              </div>
+              <h3 class="service-type-card__title">Салон и электроника</h3>
+              <p class="service-type-card__description">Износ салона, работа основных приборов и доступного электрооборудования.</p>
+            </article>
+
+            <article class="service-type-card">
+              <div class="service-type-card__top">
+                <div class="service-type-card__icon">
+                  <img src="../site/img/icons/clipboard-check.svg" width="28" height="28" alt="" />
+                </div>
+                <span class="service-type-card__number">05</span>
+              </div>
+              <h3 class="service-type-card__title">История и документы</h3>
+              <p class="service-type-card__description">Доступные сведения о ДТП, пробеге, регистрационных ограничениях и документах.</p>
+            </article>
+
+            <article class="service-type-card">
+              <div class="service-type-card__top">
+                <div class="service-type-card__icon">
+                  <img src="../site/img/icons/wallet.svg" width="28" height="28" alt="" />
+                </div>
+                <span class="service-type-card__number">06</span>
+              </div>
+              <h3 class="service-type-card__title">Оценка стоимости</h3>
+              <p class="service-type-card__description">Сопоставление цены с похожими предложениями и замечаниями по состоянию.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Преимущества и условия -->
+      <section class="service-benefits">
+        <div class="container service-benefits__container">
+          <div class="service-benefits__content">
+            <p class="service-benefits__label">Когда нужна проверка</p>
+            <h2 class="service-benefits__title">
+              Покупайте автомобиль
+              <span>без лишней неопределённости.</span>
+            </h2>
+            <p class="service-benefits__description">Осмотр полезен, если вы покупаете машину с рук, не можете самостоятельно приехать к продавцу или хотите получить ещё одно мнение о состоянии.</p>
+            <a class="service-hero__button" href="#request">
+              Обсудить осмотр <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <!-- Преимущества услуги -->
+          <div class="service-benefits__list">
+            <article class="service-benefit">
+              <span class="service-benefit__number">01</span>
+              <div class="service-benefit__content">
+                <h3 class="service-benefit__title">Покупка с рук</h3>
+                <p class="service-benefit__description">Проверим доступные сведения и состояние машины до оформления сделки.</p>
+              </div>
+            </article>
+
+            <article class="service-benefit">
+              <span class="service-benefit__number">02</span>
+              <div class="service-benefit__content">
+                <h3 class="service-benefit__title">Сомнения в объявлении</h3>
+                <p class="service-benefit__description">Сопоставим описание продавца с тем, что можно увидеть при осмотре.</p>
+              </div>
+            </article>
+
+            <article class="service-benefit">
+              <span class="service-benefit__number">03</span>
+              <div class="service-benefit__content">
+                <h3 class="service-benefit__title">Покупка из другого города</h3>
+                <p class="service-benefit__description">Обсудим выезд к автомобилю и передачу результатов без вашего личного присутствия.</p>
+              </div>
+            </article>
+
+            <article class="service-benefit">
+              <span class="service-benefit__number">04</span>
+              <div class="service-benefit__content">
+                <h3 class="service-benefit__title">Недостаточно опыта</h3>
+                <p class="service-benefit__description">Объясним замечания понятным языком, чтобы вы могли принять своё решение.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Этапы работы -->
+      <section class="process" id="process">
+        <div class="container">
+          <div class="process__heading">
+            <p class="process__label">Как мы работаем</p>
+            <h2 class="process__title">От объявления до решения.</h2>
+            <p class="process__description">Четыре этапа проверки выбранного автомобиля.</p>
+          </div>
+          <ol class="process__list">
+            <li class="process-step">
+              <span class="process-step__number">01</span>
+              <h3 class="process-step__title">Оставляете заявку</h3>
+              <p class="process-step__description">Присылаете ссылку на объявление или сведения об автомобиле.</p>
+            </li>
+
+            <li class="process-step">
+              <span class="process-step__number">02</span>
+              <h3 class="process-step__title">Согласуем осмотр</h3>
+              <p class="process-step__description">Уточняем задачу, место, время, доступность машины и стоимость услуги.</p>
+            </li>
+
+            <li class="process-step">
+              <span class="process-step__number">03</span>
+              <h3 class="process-step__title">Проверяем автомобиль</h3>
+              <p class="process-step__description">Проводим согласованный осмотр, изучаем доступные данные и фиксируем замечания.</p>
+            </li>
+
+            <li class="process-step">
+              <span class="process-step__number">04</span>
+              <h3 class="process-step__title">Обсуждаем результат</h3>
+              <p class="process-step__description">Рассказываем о найденных недостатках, рисках и целесообразности дальнейшей покупки.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Результат осмотра и стоимость -->
+      <section class="service-details" id="result">
+        <div class="container">
+          <div class="service-details__heading">
+            <p class="service-details__label">Результат осмотра</p>
+            <h2 class="service-details__title">
+              Что вы узнаете
+              <span>после проверки.</span>
+            </h2>
+            <p class="service-details__description">Передадим результаты согласованного осмотра и объясним, какие вопросы стоит уточнить перед сделкой.</p>
+          </div>
+          <div class="service-details__grid">
+            <ul class="service-details__factors">
+              <li class="service-detail">
+                <span class="service-detail__icon">
+                  <img src="../site/img/icons/clipboard-check.svg" width="24" height="24" alt="" />
+                </span>
+                <div>
+                  <h3 class="service-detail__title">Замечания по состоянию</h3>
+                  <p class="service-detail__description">Информация о выявленных кузовных и технических недостатках.</p>
+                </div>
+              </li>
+              <li class="service-detail">
+                <span class="service-detail__icon">
+                  <img src="../site/img/icons/search.svg" width="24" height="24" alt="" />
+                </span>
+                <div>
+                  <h3 class="service-detail__title">Сведения об истории</h3>
+                  <p class="service-detail__description">Доступные результаты проверки документов, ограничений и истории.</p>
+                </div>
+              </li>
+              <li class="service-detail">
+                <span class="service-detail__icon">
+                  <img src="../site/img/icons/wallet.svg" width="24" height="24" alt="" />
+                </span>
+                <div>
+                  <h3 class="service-detail__title">Возможные расходы</h3>
+                  <p class="service-detail__description">Ориентиры по необходимости дальнейшей диагностики и ремонта.</p>
+                </div>
+              </li>
+              <li class="service-detail">
+                <span class="service-detail__icon">
+                  <img src="../site/img/icons/shield-check.svg" width="24" height="24" alt="" />
+                </span>
+                <div>
+                  <h3 class="service-detail__title">Рекомендации</h3>
+                  <p class="service-detail__description">Выводы по результатам осмотра и вопросы, которые стоит обсудить с продавцом.</p>
+                </div>
+              </li>
+            </ul>
+
+            <aside class="service-details__offer">
+              <p class="service-details__offer-label">Стоимость проверки</p>
+              <h3 class="service-details__offer-title">Оплачиваете согласованный объём работы.</h3>
+              <p class="service-details__offer-description">Цена зависит от места осмотра, особенностей автомобиля и необходимого перечня проверок. Согласуем её до начала работы.</p>
+              <p class="service-details__offer-description">Если необходимы подъёмник, углублённая диагностика или другие процедуры, отдельно обсудим возможность и стоимость их проведения.</p>
+              <a class="service-hero__button" href="#request">
+                Уточнить стоимость <span aria-hidden="true">↗</span>
+              </a>
+              <a class="service-related-link" href="podbor.html">Ещё не нашли автомобиль? Автоподбор ↗</a>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- Частые вопросы -->
+      <section class="faq" id="faq">
+        <div class="container faq__container">
+          <div class="faq__heading">
+            <p class="faq__label">FAQ / Проверка авто</p>
+            <h2 class="faq__title">
+              Вопросы о
+              <span>проверке автомобиля.</span>
+            </h2>
+            <p class="faq__description">Не нашли нужный ответ? Обсудим вашу ситуацию индивидуально.</p>
+            <a class="faq__button" href="#request">Задать вопрос <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="faq__list">
+            <details class="faq-item" open>
+              <summary class="faq-item__question">
+                Сколько стоит проверка?
+                <span class="faq-item__icon" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-item__answer">
+                <p>Стоимость зависит от места, автомобиля и перечня работ. Уточним цену до начала осмотра.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-item__question">
+                Можно ли проверить машину без моего присутствия?
+                <span class="faq-item__icon" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-item__answer">
+                <p>Можно обсудить выезд к продавцу и передачу результатов дистанционно, если продавец согласен предоставить доступ к автомобилю.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-item__question">
+                Что нужно прислать для заявки?
+                <span class="faq-item__icon" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-item__answer">
+                <p>Ссылку на объявление или марку и модель, а также контактный номер. Если есть особые вопросы, укажите их в комментарии.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-item__question">
+                Вы проверяете автомобиль по базам?
+                <span class="faq-item__icon" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-item__answer">
+                <p>Изучаем доступные сведения об истории и документах. Полнота данных зависит от источников, поэтому отсутствие записей не исключает прошлые проблемы.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-item__question">
+                Входит ли компьютерная диагностика?
+                <span class="faq-item__icon" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-item__answer">
+                <p>Возможность считывания ошибок зависит от автомобиля, оборудования и согласованного объёма проверки. Уточним это заранее.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-item__question">
+                Можно ли проверить автомобиль на подъёмнике?
+                <span class="faq-item__icon" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-item__answer">
+                <p>Такую проверку и её стоимость согласуем отдельно, если есть возможность организовать её на подходящей площадке.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-item__question">
+                Гарантирует ли проверка отсутствие неисправностей?
+                <span class="faq-item__icon" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-item__answer">
+                <p>Нет. Осмотр отражает доступные сведения и состояние на момент проверки. Скрытые или будущие неисправности могут не выявляться без дополнительной диагностики.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-item__question">
+                Как быстро можно организовать осмотр?
+                <span class="faq-item__icon" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-item__answer">
+                <p>Согласуем время с учётом местоположения автомобиля, доступности продавца и нашей загрузки.</p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- Отдельная форма заявки -->
+      <section class="request" id="request">
+        <div class="container request__container">
+          <!-- Левая часть секции -->
+          <div class="request__content">
+            <p class="request__label">Заявка на проверку</p>
+
+            <h2 class="request__title">
+              Проверьте автомобиль
+              <span>до покупки.</span>
+            </h2>
+
+            <p class="request__description">
+              Пришлите ссылку на объявление или укажите модель автомобиля. Расскажите, что вызывает сомнения.
+            </p>
+
+            <p class="request__description">
+              Обсудим место, объём и стоимость проверки до начала работы.
+            </p>
+
+            <ul class="request__advantages">
+              <li class="request__advantage">Проверка выбранного автомобиля</li>
+              <li class="request__advantage">Согласование условий до осмотра</li>
+              <li class="request__advantage">Красноярск и ближайшие населённые пункты</li>
+            </ul>
+          </div>
+
+          <!-- Форма обратной связи -->
+          <form class="request-form" id="request-form" method="post" data-fixed-service="inspection">
+            <h3 class="request-form__title">Заявка на проверку</h3>
+
+            <p class="request-form__description">
+              Поля со звёздочкой обязательны для заполнения.
+            </p>
+
+            <!-- Фиксированная услуга: проверка авто -->
+            <input type="hidden" id="request-service" name="service" value="inspection" />
+
+            <!-- Информация об автомобиле -->
+            <div class="request-form__field" id="request-car-field">
+              <label for="request-car" id="request-car-label">
+                Ссылка на объявление или модель авто *
+              </label>
+
+              <input
+                class="request-form__input"
+                type="text"
+                id="request-car"
+                name="car"
+                required
+                maxlength="300"
+                placeholder="Ссылка на Дром или Авито"
+              />
+            </div>
+
+            <!-- Стоимость или бюджет -->
+            <div class="request-form__field" id="request-price-field" hidden>
+              <label for="request-price" id="request-price-label">
+                Стоимость автомобиля
+              </label>
+
+              <input
+                class="request-form__input"
+                type="number"
+                id="request-price"
+                name="price"
+                disabled
+                min="0"
+                step="1"
+                placeholder="Сумма в рублях"
+              />
+            </div>
+
+            <!-- Дополнительная информация -->
+            <div class="request-form__field">
+              <label for="request-message" id="request-message-label">
+                Что необходимо проверить?
+              </label>
+
+              <textarea
+                class="request-form__input request-form__textarea"
+                id="request-message"
+                name="message"
+                maxlength="2000"
+                placeholder="Дополнительная информация"
+              ></textarea>
+            </div>
+
+            <!-- Контактные данные -->
+            <div class="request-form__row">
+              <div class="request-form__field">
+                <label for="request-name"> Ваше имя </label>
+
+                <input
+                  class="request-form__input"
+                  type="text"
+                  id="request-name"
+                  name="name"
+                  autocomplete="name"
+                  maxlength="100"
+                  placeholder="Как к вам обращаться?"
+                />
+              </div>
+
+              <div class="request-form__field">
+                <label for="request-phone"> Телефон * </label>
+
+                <input
+                  class="request-form__input"
+                  type="tel"
+                  id="request-phone"
+                  name="phone"
+                  autocomplete="tel"
+                  maxlength="25"
+                  placeholder="+7 (___) ___-__-__"
+                  required
+                />
+              </div>
+            </div>
+
+            <!-- Предварительный вариант согласия; юридические документы добавляются перед публикацией -->
+            <label class="request-form__consent">
+              <input type="checkbox" name="consent" required />
+
+              <span> Согласен на обработку персональных данных * </span>
+            </label>
+
+            <p class="request-form__demo">
+              Тестовый режим: заявка не отправляется. Для проверки используйте вымышленные данные.
+            </p>
+
+            <button class="request-form__submit" type="submit" disabled>
+              Проверить заявку
+              <span aria-hidden="true">↗</span>
+            </button>
+
+            <p
+              class="request-form__status"
+              role="status"
+              aria-live="polite"
+            ></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- Подвал сайта -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer__main">
+          <!-- Информация о компании -->
+          <div class="footer__brand">
+            <a class="footer__logo" href="index.html">
+              ABRAM <span>AUTO</span>
+            </a>
+
+            <p class="footer__description">
+              Автомобильный сервис в Красноярске.
+            </p>
+
+            <p class="footer__slogan">
+              Покупаем. Подбираем.
+              <br />
+              Помогаем продавать.
+            </p>
+          </div>
+
+          <!-- Навигация по услугам -->
+          <nav class="footer__column" aria-label="Услуги компании">
+            <h2 class="footer__title">Услуги</h2>
+
+            <ul class="footer__list">
+              <li>
+                <a class="footer__link" href="vykup.html"> Автовыкуп </a>
+              </li>
+
+              <li>
+                <a class="footer__link" href="podbor.html"> Автоподбор </a>
+              </li>
+
+              <li>
+                <a class="footer__link" href="proverka.html"> Проверка авто </a>
+              </li>
+
+              <li>
+                <a class="footer__link" href="prodazha.html">
+                  Помощь в продаже
+                </a>
+              </li>
+            </ul>
+          </nav>
+
+          <!-- Навигация по главной странице -->
+          <nav class="footer__column" aria-label="Информация о компании">
+            <h2 class="footer__title">Компания</h2>
+
+            <ul class="footer__list">
+              <li>
+                <a class="footer__link" href="index.html#about"> О нас </a>
+              </li>
+
+              <li>
+                <a class="footer__link" href="index.html#cases"> Наш опыт </a>
+              </li>
+
+              <li>
+                <a class="footer__link" href="index.html#process">
+                  Как мы работаем
+                </a>
+              </li>
+
+              <li>
+                <a class="footer__link" href="index.html#faq">
+                  Частые вопросы
+                </a>
+              </li>
+            </ul>
+          </nav>
+
+          <!-- Контактная информация -->
+          <div class="footer__column">
+            <h2 class="footer__title">Контакты</h2>
+
+            <div class="footer__location">
+              <img
+                src="../site/img/icons/location.svg"
+                width="18"
+                height="18"
+                alt=""
+              />
+
+              <span> Красноярск и ближайшие населённые пункты </span>
+            </div>
+
+            <div class="footer__contacts">
+              <!-- Номер телефона -->
+              <a class="footer__contact" href="tel:+7XXXXXXXXXX">
+                <span class="footer__contact-icon">
+                  <img
+                    src="../site/img/icons/phone.svg"
+                    width="20"
+                    height="20"
+                    alt=""
+                  />
+                </span>
+
+                <span class="footer__contact-info">
+                  <span class="footer__contact-name"> +7 (XXX) XXX-XX-XX </span>
+
+                  <span class="footer__contact-label"> Позвонить нам </span>
+                </span>
+              </a>
+
+              <!-- Telegram -->
+              <a
+                class="footer__contact"
+                href="https://t.me/USERNAME"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span class="footer__contact-icon">
+                  <img
+                    src="../site/img/icons/telegram.svg"
+                    width="20"
+                    height="20"
+                    alt=""
+                  />
+                </span>
+
+                <span class="footer__contact-info">
+                  <span class="footer__contact-name"> Telegram </span>
+
+                  <span class="footer__contact-label">
+                    Написать сообщение
+                  </span>
+                </span>
+              </a>
+
+              <!-- Мессенджер MAX -->
+              <a
+                class="footer__contact"
+                href="MAX_PROFILE_URL"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span class="footer__contact-icon">
+                  <img
+                    src="../site/img/icons/max.svg"
+                    width="20"
+                    height="20"
+                    alt=""
+                  />
+                </span>
+
+                <span class="footer__contact-info">
+                  <span class="footer__contact-name"> MAX </span>
+
+                  <span class="footer__contact-label">
+                    Написать сообщение
+                  </span>
+                </span>
+              </a>
+            </div>
+
+            <a class="footer__button" href="#request">
+              Оставить заявку
+
+              <img
+                src="../site/img/icons/arrow-up-right.svg"
+                width="18"
+                height="18"
+                alt=""
+              />
+            </a>
+          </div>
+        </div>
+
+        <!-- Нижняя часть подвала -->
+        <div class="footer__bottom">
+          <p class="footer__copyright">
+            © <span id="current-year">2026</span> ABRAM AUTO
+          </p>
+
+          <!-- Юридическая информация -->
+          <div class="footer__legal">
+            <a class="footer__legal-link" href="privacy.html">
+              Политика конфиденциальности
+            </a>
+
+            <a class="footer__legal-link" href="consent.html">
+              Согласие на обработку персональных данных
+            </a>
+          </div>
+
+          <!-- Кнопка возвращения наверх -->
+          <button
+            class="footer__to-top"
+            type="button"
+            aria-label="Вернуться наверх"
+            title="Вернуться наверх"
+          >
+            <img
+              src="../site/img/icons/arrow-up.svg"
+              width="20"
+              height="20"
+              alt=""
+            />
+          </button>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
