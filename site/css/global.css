@@ -1,35 +1,51 @@
 body {
-    font-family: var(--font-main);
-    font-size: 16px;
-    line-height: 1.5;
-    background-color: var(--color-bg);
-    color: var(--color-text);
+  font-family: var(--font-main);
+  font-size: 16px;
+  line-height: 1.5;
+  background-color: var(--color-bg);
+  color: var(--color-text);
 }
 
 .container {
-    width: 100%;
-    max-width: var(--container-width);
-    margin-inline: auto;
-    padding-inline: var(--container-padding);
+  width: 100%;
+  max-width: var(--container-width);
+  margin-inline: auto;
+  padding-inline: var(--container-padding);
 }
 
 ::selection {
-    background-color: var(--color-accent);
-    color: var(--color-bg);
+  background-color: var(--color-accent);
+  color: var(--color-bg);
 }
 
 :focus-visible {
-    outline: 2px solid var(--color-accent-light);
-    outline-offset: 4px;
+  outline: 2px solid var(--color-accent-light);
+  outline-offset: 4px;
 }
 
 /* Отступ при переходе к секциям */
 section[id] {
-    scroll-margin-top: 110px;
+  scroll-margin-top: 110px;
+}
+
+/* Универсальная иконка стрелки */
+
+.icon-arrow {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  flex-shrink: 0;
+  vertical-align: middle;
+
+  background-color: currentColor;
+
+  -webkit-mask: url("../img/icons/arrow-diagonal.svg") center / contain
+    no-repeat;
+  mask: url("../img/icons/arrow-diagonal.svg") center / contain no-repeat;
 }
 
 @media (max-width: 768px) {
-    :root {
-        --container-padding: 16px;
-    }
+  :root {
+    --container-padding: 16px;
+  }
 }
